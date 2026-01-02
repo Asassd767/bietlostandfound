@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BIET Lost & Found</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Montserrat:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- WELCOME -->
+<section id="welcome" class="screen active">
+<h1 id="typeText" class="big-heading"></h1>
+<button class="btn" onclick="goLogin()">Enter</button>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="screen">
+<div class="card">
+<h2 class="sub-heading">Student Login</h2>
+<input type="email" placeholder="Email ID" required>
+<input type="password" placeholder="Password" required>
+<button class="btn" onclick="login()">Login</button>
+</div>
+</section>
+
+<!-- DASHBOARD 1 -->
+<section id="dash1" class="screen">
+<h1 class="big-heading">BIET CAMPUS</h1>
+<h2 class="sub-heading">Lost & Found Management System</h2>
+<img class="campus-img" src="biet-campus.jpg" alt="BIET Campus Image">
+
+<div class="disclaimer">
+<h3>DISCLAIMER</h3>
+<p>• Platform only for BIET campus items</p>
+<p>• Upload genuine lost or found items</p>
+<p>• Admin is not responsible for misuse</p>
+<p>• False information may be removed</p>
+<p>• Use contact details responsibly</p>
+</div>
+
+<div class="nav">
+<button class="btn" onclick="openDash(2)">Next</button>
+<button class="btn danger" onclick="logout()">Logout</button>
+</div>
+</section>
+
+<!-- DASHBOARD 2 LOST -->
+<section id="dash2" class="screen">
+<div class="emoji">😟</div>
+<div class="card">
+<h2 class="sub-heading">Report Lost Item</h2>
+<input id="lostName" placeholder="Item Name">
+<textarea id="lostDesc" placeholder="Description"></textarea>
+<input type="file" id="lostImg" accept="image/*">
+<button class="btn" onclick="addLost()">Submit</button>
+</div>
+
+<div id="lostList" class="list"></div>
+
+<div class="nav">
+<button class="btn" onclick="openDash(1)">Back</button>
+<button class="btn" onclick="openDash(3)">Next</button>
+</div>
+</section>
+
+<!-- DASHBOARD 3 FOUND -->
+<section id="dash3" class="screen">
+<div class="emoji">😄</div>
+<div class="card">
+<h2 class="sub-heading">Found Item</h2>
+<input id="foundName" placeholder="Item Name">
+<textarea id="foundDesc" placeholder="Where Found"></textarea>
+<input id="contact" placeholder="Contact Number">
+<input type="file" id="foundImg" accept="image/*">
+<button class="btn" onclick="addFound()">Submit</button>
+</div>
+
+<div id="foundList" class="list"></div>
+
+<div class="nav">
+<button class="btn" onclick="openDash(2)">Back</button>
+<button class="btn" onclick="openDash(4)">Next</button>
+</div>
+</section>
+
+<!-- DASHBOARD 4 RETURNED -->
+<section id="dash4" class="screen">
+<div class="card">
+<h2 class="sub-heading">Returned Items</h2>
+<input id="returnItem" placeholder="Item Name">
+<input id="returnedTo" placeholder="Returned To">
+<input type="file" id="returnedImg" accept="image/*">
+<button class="btn" onclick="addReturned()">Confirm Returned</button>
+</div>
+
+<div id="returnedList" class="list"></div>
+
+<div class="nav">
+<button class="btn" onclick="openDash(3)">Back</button>
+<button class="btn danger" onclick="logout()">Logout</button>
+</div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
